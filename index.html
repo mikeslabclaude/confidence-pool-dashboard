@@ -261,7 +261,7 @@
    Mirrors confidence_pool_log.json. To update: re-paste the "weeks" object
    and sourceAccuracyTally here after each week's picks/results change. */
 const DATA = {
-  generatedAt: "2026-09-30",
+  generatedAt: "2026-10-07",
   poolInfo: {
     entries: 2,
     format: "winner-take-all confidence pool"
@@ -333,22 +333,42 @@ const DATA = {
     },
     "4": {
       games: [
-        { pts: 16, matchup: "TEN @ BAL", pick1: "BAL", pick2: "BAL", vegasProb: 0.803, dimersProb: 0.851, split: false, note: "Tied with MIN/MIA on spread — Dimers tiebreak (85.1% vs 83.0%) ranks BAL one slot above MIN. Highest-confidence pick of the week." },
-        { pts: 15, matchup: "MIA @ MIN", pick1: "MIN", pick2: "MIN", vegasProb: 0.803, dimersProb: 0.830, split: false, note: "Tied with BAL/TEN on spread, loses the Dimers tiebreak. Spread varies by book (-10 to -11.5); used -11.5 for consistency." },
-        { pts: 14, matchup: "LAC @ SEA", pick1: "SEA", pick2: "SEA", vegasProb: 0.698, dimersProb: 0.745, split: false, note: "Tied with NE/BUF on spread — Dimers tiebreak (74.5% vs 70.7%) ranks SEA one slot above BUF." },
-        { pts: 13, matchup: "NE @ BUF",  pick1: "BUF", pick2: "BUF", vegasProb: 0.698, dimersProb: 0.707, split: false, note: "Tied with LAC/SEA on spread, loses the Dimers tiebreak." },
-        { pts: 12, matchup: "KC @ LV",   pick1: "KC",  pick2: "KC",  vegasProb: 0.630, dimersProb: 0.677, split: false, note: "Road favorite — Chiefs at Raiders." },
-        { pts: 11, matchup: "GB @ TB",   pick1: "GB",  pick2: "TB",  vegasProb: 0.602, dimersProb: 0.655, split: true, splitSource: "Yahoo/Sportsnaut alone favors Buccaneers; Vegas, Dimers (65.5%), and ESPN FPI (67%) all favor Packers.", note: "Road favorite — Packers at Buccaneers. Baker Mayfield out ~3 weeks (thumb); undrafted rookie Jalon Daniels starts for TB — already priced into the line." },
-        { pts: 10, matchup: "IND @ WAS", pick1: "IND", pick2: "IND", vegasProb: 0.602, dimersProb: 0.630, split: false, note: "London game. 4-way -3.5 tie cluster — Dimers 63.0% ranks 2nd of 4." },
-        { pts: 9,  matchup: "DET @ CAR", pick1: "DET", pick2: "DET", vegasProb: 0.602, dimersProb: 0.621, split: false, note: "Road favorite — Lions at Panthers, Sunday Night. 4-way -3.5 tie cluster — Dimers 62.1% ranks 3rd of 4." },
-        { pts: 8,  matchup: "NYJ @ CHI", pick1: "CHI", pick2: "CHI", vegasProb: 0.602, dimersProb: 0.606, split: false, note: "4-way -3.5 tie cluster — Dimers 60.6% is lowest, ranks last." },
-        { pts: 7,  matchup: "DEN @ SF",  pick1: "SF",  pick2: "DEN", vegasProb: 0.587, dimersProb: 0.627, split: true, splitSource: "Yahoo/Sportsnaut alone favors Broncos; Vegas, Dimers (62.7%), and ESPN FPI (77%, most lopsided read of the week) all favor 49ers.", note: "3-way -3 tie cluster — Dimers ranks SF 1st of 3." },
-        { pts: 6,  matchup: "LAR @ PHI", pick1: "LAR", pick2: "LAR", vegasProb: 0.587, dimersProb: 0.613, split: false, note: "Road favorite — Rams at Eagles. 3-way -3 tie cluster — Dimers ranks 2nd of 3." },
-        { pts: 5,  matchup: "ATL @ NO",  pick1: "NO",  pick2: "NO",  vegasProb: 0.587, dimersProb: 0.598, split: false, note: "Monday Night Football. 3-way -3 tie cluster — Dimers lowest, ranks last of 3." },
-        { pts: 4,  matchup: "PIT @ CLE", pick1: "PIT", pick2: "PIT", vegasProb: 0.573, dimersProb: 0.601, split: false, note: "Thursday Night Football — first kickoff of the week. 3-way -2.5 tie cluster — Dimers ranks 1st of 3." },
-        { pts: 3,  matchup: "JAX @ CIN", pick1: "CIN", pick2: "JAX", vegasProb: 0.573, dimersProb: 0.597, split: true, splitSource: "Both ESPN FPI (55% Jaguars) and Yahoo/Sportsnaut favor Jacksonville — two independent sources agreeing against Vegas/Dimers' Bengals favorite.", note: "3-way -2.5 tie cluster — Dimers ranks 2nd of 3." },
-        { pts: 2,  matchup: "DAL @ HOU", pick1: "HOU", pick2: "DAL", vegasProb: 0.573, dimersProb: 0.569, split: true, splitSource: "Both ESPN FPI (54% Cowboys) and Yahoo/Sportsnaut favor Dallas — two independent sources agreeing against Vegas/Dimers' Texans favorite.", note: "3-way -2.5 tie cluster — Dimers ranks 3rd of 3, lowest." },
-        { pts: 1,  matchup: "ARI @ NYG", pick1: "ARI", pick2: "ARI", vegasProb: 0.544, dimersProb: 0.514, split: false, note: "Road favorite — Cardinals at Giants. True coin-flip game (spread ≤2), correctly parked at 1 point. Jaxson Dart's season-ending injury cements Jameis Winston as NYG's starter." }
+        { pts: 16, matchup: "TEN @ BAL", pick1: "BAL", pick2: "BAL", vegasProb: 0.803, dimersProb: 0.851, split: false, note: "Tied with MIN/MIA on spread — Dimers tiebreak (85.1% vs 83.0%) ranks BAL one slot above MIN. Highest-confidence pick of the week.", result: "BAL", score: "BAL 24-18" },
+        { pts: 15, matchup: "MIA @ MIN", pick1: "MIN", pick2: "MIN", vegasProb: 0.803, dimersProb: 0.830, split: false, note: "Tied with BAL/TEN on spread, loses the Dimers tiebreak. Spread varies by book (-10 to -11.5); used -11.5 for consistency.", result: "MIN", score: "MIN 15-10" },
+        { pts: 14, matchup: "LAC @ SEA", pick1: "SEA", pick2: "SEA", vegasProb: 0.698, dimersProb: 0.745, split: false, note: "Tied with NE/BUF on spread — Dimers tiebreak (74.5% vs 70.7%) ranks SEA one slot above BUF.", result: "SEA", score: "SEA 30-23" },
+        { pts: 13, matchup: "NE @ BUF",  pick1: "BUF", pick2: "BUF", vegasProb: 0.698, dimersProb: 0.707, split: false, note: "Tied with LAC/SEA on spread, loses the Dimers tiebreak. Upset — Patriots won outright as 7-pt road dogs.", result: "NE", score: "NE 29-26" },
+        { pts: 12, matchup: "KC @ LV",   pick1: "KC",  pick2: "KC",  vegasProb: 0.630, dimersProb: 0.677, split: false, note: "Road favorite — Chiefs at Raiders.", result: "KC", score: "KC 30-27" },
+        { pts: 11, matchup: "GB @ TB",   pick1: "GB",  pick2: "TB",  vegasProb: 0.602, dimersProb: 0.655, split: true, splitSource: "Yahoo/Sportsnaut alone favors Buccaneers; Vegas, Dimers (65.5%), and ESPN FPI (67%) all favor Packers.", note: "Road favorite — Packers at Buccaneers. Baker Mayfield out ~3 weeks (thumb); undrafted rookie Jalon Daniels starts for TB — already priced into the line.", result: "GB", score: "GB 17-14" },
+        { pts: 10, matchup: "IND @ WAS", pick1: "IND", pick2: "IND", vegasProb: 0.602, dimersProb: 0.630, split: false, note: "London game. 4-way -3.5 tie cluster — Dimers 63.0% ranks 2nd of 4.", result: "IND", score: "IND 30-13" },
+        { pts: 9,  matchup: "DET @ CAR", pick1: "DET", pick2: "DET", vegasProb: 0.602, dimersProb: 0.621, split: false, note: "Road favorite — Lions at Panthers, Sunday Night. 4-way -3.5 tie cluster — Dimers 62.1% ranks 3rd of 4. Upset — unanimous pick busted.", result: "CAR", score: "CAR 32-26" },
+        { pts: 8,  matchup: "NYJ @ CHI", pick1: "CHI", pick2: "CHI", vegasProb: 0.602, dimersProb: 0.606, split: false, note: "4-way -3.5 tie cluster — Dimers 60.6% is lowest, ranks last.", result: "CHI", score: "CHI 23-12" },
+        { pts: 7,  matchup: "DEN @ SF",  pick1: "SF",  pick2: "DEN", vegasProb: 0.587, dimersProb: 0.627, split: true, splitSource: "Yahoo/Sportsnaut alone favors Broncos; Vegas, Dimers (62.7%), and ESPN FPI (77%, most lopsided read of the week) all favor 49ers.", note: "3-way -3 tie cluster — Dimers ranks SF 1st of 3.", result: "SF", score: "SF 24-14" },
+        { pts: 6,  matchup: "LAR @ PHI", pick1: "LAR", pick2: "LAR", vegasProb: 0.587, dimersProb: 0.613, split: false, note: "Road favorite — Rams at Eagles. 3-way -3 tie cluster — Dimers ranks 2nd of 3.", result: "LAR", score: "LAR 24-20" },
+        { pts: 5,  matchup: "ATL @ NO",  pick1: "NO",  pick2: "NO",  vegasProb: 0.587, dimersProb: 0.598, split: false, note: "Monday Night Football. 3-way -3 tie cluster — Dimers lowest, ranks last of 3. Big upset, both entries unanimous here, both ate the loss.", result: "ATL", score: "ATL 45-24" },
+        { pts: 4,  matchup: "PIT @ CLE", pick1: "PIT", pick2: "PIT", vegasProb: 0.573, dimersProb: 0.601, split: false, note: "Thursday Night Football — first kickoff of the week. 3-way -2.5 tie cluster — Dimers ranks 1st of 3. Upset — unanimous pick (incl. WalterFootball's lone teaser) busted on opening night.", result: "CLE", score: "CLE 27-24" },
+        { pts: 3,  matchup: "JAX @ CIN", pick1: "CIN", pick2: "JAX", vegasProb: 0.573, dimersProb: 0.597, split: true, splitSource: "Both ESPN FPI (55% Jaguars) and Yahoo/Sportsnaut favor Jacksonville — two independent sources agreeing against Vegas/Dimers' Bengals favorite.", note: "3-way -2.5 tie cluster — Dimers ranks 2nd of 3. Decorrelation win — Entry 2's double-sourced dissent pick hit.", result: "JAX", score: "JAX 22-17" },
+        { pts: 2,  matchup: "DAL @ HOU", pick1: "HOU", pick2: "DAL", vegasProb: 0.573, dimersProb: 0.569, split: true, splitSource: "Both ESPN FPI (54% Cowboys) and Yahoo/Sportsnaut favor Dallas — two independent sources agreeing against Vegas/Dimers' Texans favorite.", note: "3-way -2.5 tie cluster — Dimers ranks 3rd of 3, lowest. Decorrelation win — Entry 2's double-sourced dissent pick hit.", result: "DAL", score: "DAL 34-30" },
+        { pts: 1,  matchup: "ARI @ NYG", pick1: "ARI", pick2: "ARI", vegasProb: 0.544, dimersProb: 0.514, split: false, note: "Road favorite — Cardinals at Giants. True coin-flip game (spread ≤2), correctly parked at 1 point. Jaxson Dart's season-ending injury cements Jameis Winston as NYG's starter. Coin-flip busted both ways, minimal cost.", result: "NYG", score: "NYG 36-24" }
+      ],
+      computedTotals: { entry1: 99, entry2: 86 }
+    },
+    "5": {
+      games: [
+        { pts: 15, matchup: "TB @ DAL",  pick1: "DAL", pick2: "DAL", vegasProb: 0.758, dimersProb: null, split: false, note: "Thursday Night Football — first kickoff of the week. Highest-confidence pick of the week, all sources strongly aligned." },
+        { pts: 14, matchup: "CIN @ MIA", pick1: "CIN", pick2: "CIN", vegasProb: 0.699, dimersProb: 0.752, split: false, note: "Cincinnati favored on the road at Miami." },
+        { pts: 13, matchup: "HOU @ TEN", pick1: "HOU", pick2: "HOU", vegasProb: 0.684, dimersProb: 0.741, split: false, note: "Houston favored on the road at Tennessee." },
+        { pts: 12, matchup: "PHI @ JAX", pick1: "JAX", pick2: "JAX", vegasProb: 0.629, dimersProb: 0.748, split: false, note: "London game (Tottenham Hotspur Stadium). Tied with DET/ARI on spread — Dimers tiebreak (74.8% vs 69.7%) ranks JAX one slot above DET." },
+        { pts: 11, matchup: "DET @ ARI", pick1: "DET", pick2: "DET", vegasProb: 0.629, dimersProb: 0.697, split: false, note: "Detroit favored on the road at Arizona. Tied with PHI/JAX on spread, loses the Dimers tiebreak." },
+        { pts: 10, matchup: "LV @ NE",   pick1: "NE",  pick2: "LV",  vegasProb: 0.603, dimersProb: 0.660, split: true, splitSource: "Yahoo/Sportsnaut alone favors Raiders; Vegas, Dimers (66.0%), and ESPN FPI (64%) all favor Patriots.", note: "4-way spread-tie cluster (GB/NE/WAS/ATL) — Dimers highest of the 4, ranks 1st." },
+        { pts: 9,  matchup: "NYG @ WAS", pick1: "WAS", pick2: "WAS", vegasProb: 0.603, dimersProb: 0.622, split: false, note: "4-way tie cluster — Dimers (62.2%) ranks 2nd of 4." },
+        { pts: 8,  matchup: "CHI @ GB",  pick1: "GB",  pick2: "CHI", vegasProb: 0.603, dimersProb: 0.432, split: true, splitSource: "Dimers AND Yahoo/Sportsnaut both independently favor the Bears (Dimers has Bears 56.8%, i.e. Packers only 43.2%) — the first double-sourced dissent this season built purely on Dimers+Yahoo, re-confirmed directly on Dimers' own game page after an ESPN fetch briefly mislabeled this game.", note: "4-way tie cluster — ranked 3rd of 4 using Dimers' probability FOR the market favorite (43.2%). Headline split of the week." },
+        { pts: 7,  matchup: "BAL @ ATL", pick1: "BAL", pick2: "ATL", vegasProb: 0.603, dimersProb: 0.377, split: true, splitSource: "Dimers alone favors the Falcons (62.3%, i.e. Ravens only 37.7%) — re-confirmed directly on Dimers' own game page. Unusual: Yahoo/Sportsnaut agrees with Vegas here (Ravens), so Dimers is isolated against every other tracked source.", note: "4-way tie cluster — ranked last (4th of 4) using Dimers' probability for the market favorite, lowest in the cluster." },
+        { pts: 6,  matchup: "SF @ SEA",  pick1: "SEA", pick2: "SEA", vegasProb: 0.588, dimersProb: 0.580, split: false, note: "No tie, sits alone between the two 4-way clusters." },
+        { pts: 5,  matchup: "DEN @ LAC", pick1: "DEN", pick2: "DEN", vegasProb: 0.573, dimersProb: 0.642, split: false, note: "Denver favored on the road at LA Chargers. 4-way tie cluster (DEN/LAR/NYJ/PIT) — Dimers highest of the 4, ranks 1st." },
+        { pts: 4,  matchup: "BUF @ LAR", pick1: "LAR", pick2: "LAR", vegasProb: 0.573, dimersProb: 0.623, split: false, note: "Monday Night Football. 4-way tie cluster — Dimers ranks 2nd of 4." },
+        { pts: 3,  matchup: "CLE @ NYJ", pick1: "NYJ", pick2: "CLE", vegasProb: 0.573, dimersProb: 0.587, split: true, splitSource: "Yahoo/Sportsnaut alone favors Browns; Vegas, Dimers (58.7%), and ESPN FPI (56%) all favor Jets.", note: "4-way tie cluster — ranks 3rd of 4." },
+        { pts: 2,  matchup: "IND @ PIT", pick1: "PIT", pick2: "PIT", vegasProb: 0.573, dimersProb: 0.581, split: false, note: "4-way tie cluster — Dimers lowest of the 4, ranks last." },
+        { pts: 1,  matchup: "MIN @ NO",  pick1: "MIN", pick2: "MIN", vegasProb: 0.544, dimersProb: 0.581, split: false, note: "Minnesota favored on the road at New Orleans. True coin-flip game (spread ≤2), correctly parked at 1 point." }
       ]
     }
   },
@@ -365,13 +385,13 @@ const DATA = {
     ]
   },
   sourceAccuracyTally: {
-    vegasClose: { correct: 30, total: 48 },
-    espnFPI: { correct: 11, total: 19 },
+    vegasClose: { correct: 39, total: 64 },
+    espnFPI: { correct: 22, total: 35 },
     sportsline: { correct: 1, total: 3 },
-    dimers: { correct: 31, total: 48 },
-    yahooSportsnaut: { correct: 29, total: 48 },
+    dimers: { correct: 40, total: 64 },
+    yahooSportsnaut: { correct: 38, total: 64 },
     teamRankings: { correct: 0, total: 0 },
-    walterfootball: { correct: 0, total: 1 }
+    walterfootball: { correct: 0, total: 2 }
   }
 };
 /* ------------------------------------ */
