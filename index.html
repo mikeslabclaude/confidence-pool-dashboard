@@ -261,7 +261,7 @@
    Mirrors confidence_pool_log.json. To update: re-paste the "weeks" object
    and sourceAccuracyTally here after each week's picks/results change. */
 const DATA = {
-  generatedAt: "2026-10-28",
+  generatedAt: "2026-11-04",
   poolInfo: {
     entries: 2,
     format: "winner-take-all confidence pool"
@@ -414,20 +414,41 @@ const DATA = {
     },
     "8": {
       games: [
-        { pts: 14, matchup: "TEN @ CIN", pick1: "CIN", pick2: "CIN", vegasProb: 0.7706, dimersProb: 0.84, split: false, note: "Highest-confidence pick of the week, all sources strongly aligned on Cincinnati." },
-        { pts: 13, matchup: "IND @ JAX", pick1: "JAX", pick2: "JAX", vegasProb: 0.7107, dimersProb: 0.791, split: false, note: "2-way tie cluster with NE/MIA — Dimers (79.1%) higher of the 2, ranks 1st." },
-        { pts: 12, matchup: "NE @ MIA",  pick1: "NE",  pick2: "NE",  vegasProb: 0.7107, dimersProb: 0.721, split: false, note: "2-way tie cluster with IND/JAX — Dimers (72.1%) lower of the 2, ranks 2nd." },
-        { pts: 11, matchup: "LAC @ LAR", pick1: "LAR", pick2: "LAR", vegasProb: 0.6849, dimersProb: null, split: false, note: "No spread tie, clean #4 confidence slot. Dimers' individual game page 404'd this week — no number collected, no effect on ranking at this spread." },
-        { pts: 10, matchup: "ARI @ DAL", pick1: "DAL", pick2: "DAL", vegasProb: 0.6716, dimersProb: 0.72, split: false, note: "No spread tie, clean #5 confidence slot." },
-        { pts: 9,  matchup: "PHI @ WAS", pick1: "WAS", pick2: "WAS", vegasProb: 0.6306, dimersProb: 0.708, split: false, note: "No spread tie. An early bulk-search snippet misleadingly suggested Dimers favored Philadelphia — re-verified via Dimers' own individual game page, which clearly favors Washington (70.8%), consistent with Vegas and FPI." },
-        { pts: 8,  matchup: "CAR @ GB",  pick1: "GB",  pick2: "GB",  vegasProb: 0.6023, dimersProb: 0.642, split: false, note: "Thursday Night Football — first kickoff of the week, all picks must be locked before this one. 4-way tie cluster with BAL/BUF, CLE/PIT, CHI/SEA — Dimers (64.2%) highest of the 4, ranks 1st." },
-        { pts: 7,  matchup: "CLE @ PIT", pick1: "PIT", pick2: "PIT", vegasProb: 0.6023, dimersProb: 0.638, split: false, note: "4-way tie cluster — Dimers (63.8%) ranks 2nd of 4." },
-        { pts: 6,  matchup: "BAL @ BUF", pick1: "BUF", pick2: "BUF", vegasProb: 0.6023, dimersProb: 0.61, split: false, note: "4-way tie cluster — Dimers (61.0%) ranks 3rd of 4." },
-        { pts: 5,  matchup: "CHI @ SEA", pick1: "SEA", pick2: "SEA", vegasProb: 0.6023, dimersProb: 0.606, split: false, note: "Monday Night Football. 4-way tie cluster — Dimers (60.6%) lowest of the 4, ranks last." },
-        { pts: 4,  matchup: "MIN @ DET", pick1: "DET", pick2: "DET", vegasProb: 0.5879, dimersProb: 0.619, split: false, note: "No spread tie, clean #11 confidence slot." },
-        { pts: 3,  matchup: "ATL @ TB",  pick1: "TB",  pick2: "TB",  vegasProb: 0.5735, dimersProb: 0.581, split: false, note: "No spread tie, clean #12 confidence slot." },
-        { pts: 2,  matchup: "KC @ DEN",  pick1: "KC",  pick2: "KC",  vegasProb: 0.5442, dimersProb: 0.575, split: false, note: "True coin-flip (spread ≤2) — 2-way tie cluster with LV/NYJ, broken by Dimers' probability for the respective market favorite (KC 57.5% > LV 41.4%)." },
-        { pts: 1,  matchup: "LV @ NYJ",  pick1: "LV",  pick2: "NYJ", vegasProb: 0.5442, dimersProb: 0.414, split: true, splitSource: "Dimers alone favors the Jets (58.6%, i.e. Raiders only 41.4%) — a real dissent; ESPN FPI agrees with Vegas on the Raiders (52%), so this is single-sourced, not double-sourced.", note: "True coin-flip (spread ≤2), parked at 1 pt — also this week's lone flagged split, the quietest split week since Week 3." }
+        { pts: 14, matchup: "TEN @ CIN", pick1: "CIN", pick2: "CIN", vegasProb: 0.7706, dimersProb: 0.84, split: false, note: "Highest-confidence pick of the week, all sources strongly aligned on Cincinnati.", result: "CIN", score: "CIN 43-36 (OT)" },
+        { pts: 13, matchup: "IND @ JAX", pick1: "JAX", pick2: "JAX", vegasProb: 0.7107, dimersProb: 0.791, split: false, note: "2-way tie cluster with NE/MIA — Dimers (79.1%) higher of the 2, ranks 1st.", result: "JAX", score: "JAX 42-7" },
+        { pts: 12, matchup: "NE @ MIA",  pick1: "NE",  pick2: "NE",  vegasProb: 0.7107, dimersProb: 0.721, split: false, note: "2-way tie cluster with IND/JAX — Dimers (72.1%) lower of the 2, ranks 2nd.", result: "NE", score: "NE 24-19" },
+        { pts: 11, matchup: "LAC @ LAR", pick1: "LAR", pick2: "LAR", vegasProb: 0.6849, dimersProb: null, split: false, note: "No spread tie, clean #4 confidence slot. Dimers' individual game page 404'd this week — no number collected, no effect on ranking at this spread.", result: "LAR", score: "LAR 24-9" },
+        { pts: 10, matchup: "ARI @ DAL", pick1: "DAL", pick2: "DAL", vegasProb: 0.6716, dimersProb: 0.72, split: false, note: "No spread tie, clean #5 confidence slot. Upset — Cardinals won outright in OT.", result: "ARI", score: "ARI 33-30 (OT)" },
+        { pts: 9,  matchup: "PHI @ WAS", pick1: "WAS", pick2: "WAS", vegasProb: 0.6306, dimersProb: 0.708, split: false, note: "No spread tie. An early bulk-search snippet misleadingly suggested Dimers favored Philadelphia — re-verified via Dimers' own individual game page, which clearly favors Washington (70.8%), consistent with Vegas and FPI.", result: "WAS", score: "WAS 27-10" },
+        { pts: 8,  matchup: "CAR @ GB",  pick1: "GB",  pick2: "GB",  vegasProb: 0.6023, dimersProb: 0.642, split: false, note: "Thursday Night Football — first kickoff of the week, all picks must be locked before this one. 4-way tie cluster with BAL/BUF, CLE/PIT, CHI/SEA — Dimers (64.2%) highest of the 4, ranks 1st.", result: "GB", score: "GB 27-19" },
+        { pts: 7,  matchup: "CLE @ PIT", pick1: "PIT", pick2: "PIT", vegasProb: 0.6023, dimersProb: 0.638, split: false, note: "4-way tie cluster — Dimers (63.8%) ranks 2nd of 4.", result: "PIT", score: "PIT 27-6" },
+        { pts: 6,  matchup: "BAL @ BUF", pick1: "BUF", pick2: "BUF", vegasProb: 0.6023, dimersProb: 0.61, split: false, note: "4-way tie cluster — Dimers (61.0%) ranks 3rd of 4.", result: "BUF", score: "BUF 36-10" },
+        { pts: 5,  matchup: "CHI @ SEA", pick1: "SEA", pick2: "SEA", vegasProb: 0.6023, dimersProb: 0.606, split: false, note: "Monday Night Football. 4-way tie cluster — Dimers (60.6%) lowest of the 4, ranks last. Upset — Bears won outright.", result: "CHI", score: "CHI 34-17" },
+        { pts: 4,  matchup: "MIN @ DET", pick1: "DET", pick2: "DET", vegasProb: 0.5879, dimersProb: 0.619, split: false, note: "No spread tie, clean #11 confidence slot.", result: "DET", score: "DET 19-15" },
+        { pts: 3,  matchup: "ATL @ TB",  pick1: "TB",  pick2: "TB",  vegasProb: 0.5735, dimersProb: 0.581, split: false, note: "No spread tie, clean #12 confidence slot.", result: "TB", score: "TB 16-0" },
+        { pts: 2,  matchup: "KC @ DEN",  pick1: "KC",  pick2: "KC",  vegasProb: 0.5442, dimersProb: 0.575, split: false, note: "True coin-flip (spread ≤2) — 2-way tie cluster with LV/NYJ, broken by Dimers' probability for the respective market favorite (KC 57.5% > LV 41.4%). Upset — Broncos won the toss-up.", result: "DEN", score: "DEN 28-24" },
+        { pts: 1,  matchup: "LV @ NYJ",  pick1: "LV",  pick2: "NYJ", vegasProb: 0.5442, dimersProb: 0.414, split: true, splitSource: "Dimers alone favors the Jets (58.6%, i.e. Raiders only 41.4%) — a real dissent; ESPN FPI agrees with Vegas on the Raiders (52%), so this is single-sourced, not double-sourced.", note: "True coin-flip (spread ≤2), parked at 1 pt — also this week's lone flagged split. Market/Entry1 side hit — Entry2's decorrelation bet cost the 1-pt week margin.", result: "LV", score: "LV 38-33" }
+      ],
+      computedTotals: { entry1: 88, entry2: 87 },
+      gradingNote: "Closest margin of the season — Entry1 won by just 1pt. Three games busted against the market favorite (ARI@DAL, CHI@SEA, KC@DEN); the lone flagged split (LV@NYJ) actually hit for the market side, so Entry2's decorrelation bet cost it the week."
+    },
+    "9": {
+      games: [
+        { pts: 15, matchup: "ARI @ SEA", pick1: "SEA", pick2: "SEA", vegasProb: 0.8228, dimersProb: 0.842, split: false, note: "Highest-confidence pick of the week, all sources strongly aligned on Seattle." },
+        { pts: 14, matchup: "LV @ SF",   pick1: "SF",  pick2: "SF",  vegasProb: 0.7706, dimersProb: 0.814, split: false, note: "2-way tie cluster with JAX/BAL — Dimers (81.4%) higher of the 2, ranks 1st." },
+        { pts: 13, matchup: "JAX @ BAL", pick1: "JAX", pick2: "JAX", vegasProb: 0.7706, dimersProb: 0.81, split: false, note: "2-way tie cluster with LV/SF — Dimers (81.0%) lower of the 2, ranks 2nd. Ravens QB Lamar Jackson out (thumb surgery), already priced in." },
+        { pts: 12, matchup: "NYJ @ KC",  pick1: "KC",  pick2: "KC",  vegasProb: 0.7592, dimersProb: 0.787, split: false, note: "No spread tie, clean #4 confidence slot." },
+        { pts: 11, matchup: "DET @ MIA", pick1: "DET", pick2: "DET", vegasProb: 0.698, dimersProb: 0.73, split: false, note: "No spread tie, clean #5 confidence slot." },
+        { pts: 10, matchup: "TB @ CHI",  pick1: "CHI", pick2: "CHI", vegasProb: 0.6716, dimersProb: 0.717, split: false, note: "Sunday Night Football. 2-way tie cluster with DAL/IND — Dimers (71.7%) higher of the 2, ranks 1st." },
+        { pts: 9,  matchup: "DAL @ IND", pick1: "DAL", pick2: "DAL", vegasProb: 0.6716, dimersProb: 0.681, split: false, note: "2-way tie cluster with TB/CHI — Dimers (68.1%) lower of the 2, ranks 2nd." },
+        { pts: 8,  matchup: "LAR @ WAS", pick1: "LAR", pick2: "LAR", vegasProb: 0.6581, dimersProb: 0.673, split: false, note: "No spread tie, clean #8 confidence slot." },
+        { pts: 7,  matchup: "HOU @ LAC", pick1: "HOU", pick2: "HOU", vegasProb: 0.6306, dimersProb: 0.681, split: false, note: "No spread tie, clean #9 confidence slot." },
+        { pts: 6,  matchup: "NYG @ PHI", pick1: "NYG", pick2: "NYG", vegasProb: 0.6023, dimersProb: 0.637, split: false, note: "2-way tie cluster with BUF/MIN — Dimers (63.7%) higher of the 2, ranks 1st." },
+        { pts: 5,  matchup: "BUF @ MIN", pick1: "BUF", pick2: "BUF", vegasProb: 0.6023, dimersProb: 0.601, split: false, note: "Monday Night Football. 2-way tie cluster with NYG/PHI — Dimers (60.1%) lower of the 2, ranks 2nd." },
+        { pts: 4,  matchup: "CIN @ ATL", pick1: "CIN", pick2: "CIN", vegasProb: 0.5879, dimersProb: 0.644, split: false, note: "International game, Madrid, Sun 9:30am ET. 2-way tie cluster with GB/NE — Dimers (64.4%) higher of the 2, ranks 1st." },
+        { pts: 3,  matchup: "GB @ NE",   pick1: "NE",  pick2: "NE",  vegasProb: 0.5879, dimersProb: 0.61, split: false, note: "2-way tie cluster with CIN/ATL — Dimers (61.0%) lower of the 2, ranks 2nd." },
+        { pts: 2,  matchup: "DEN @ CAR", pick1: "DEN", pick2: "DEN", vegasProb: 0.5735, dimersProb: 0.571, split: false, note: "No spread tie, sits between the 0.5879 cluster and the coin-flip game below." },
+        { pts: 1,  matchup: "CLE @ NO",  pick1: "NO",  pick2: "NO",  vegasProb: 0.5442, dimersProb: 0.578, split: false, note: "True coin-flip (spread ≤2), correctly parked at 1 pt. Thursday's JAX@BAL (13pts) was first kickoff — all picks locked before that." }
       ]
     }
   },
@@ -444,10 +465,10 @@ const DATA = {
     ]
   },
   sourceAccuracyTally: {
-    vegasClose: { correct: 67, total: 106 },
-    espnFPI: { correct: 49, total: 76 },
+    vegasClose: { correct: 78, total: 120 },
+    espnFPI: { correct: 60, total: 90 },
     sportsline: { correct: 2, total: 4 },
-    dimers: { correct: 66, total: 104 },
+    dimers: { correct: 75, total: 117 },
     yahooSportsnaut: { correct: 55, total: 92 },
     teamRankings: { correct: 0, total: 0 },
     walterfootball: { correct: 3, total: 7 }
