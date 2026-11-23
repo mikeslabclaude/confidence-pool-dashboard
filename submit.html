@@ -85,6 +85,13 @@
     box-shadow: var(--shadow);
   }
   button#submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .confirm { border-radius: 12px; padding: 14px 16px; margin-top: 16px; background: var(--good-soft); color: var(--ink); border: 1px solid var(--good); }
+  .confirm h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; font-size: 17px; margin: 0 0 4px; color: var(--good); }
+  .confirm .meta { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
+  .confirm ol { margin: 0; padding: 0; list-style: none; }
+  .confirm li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .confirm li:last-child { border-bottom: none; }
+  .confirm li .mono { font-weight: 700; color: var(--good); }
   footer { text-align: center; color: var(--ink-muted); font-size: 11px; margin-top: 20px; }
 </style>
 </head>
@@ -104,6 +111,8 @@
   <button type="submit" id="submitBtn">Submit picks</button>
 </form>
 
+<section id="confirmBox" class="confirm" hidden aria-live="polite" tabindex="-1"></section>
+
 <footer id="footerNote"></footer>
 
 <script>
@@ -122,6 +131,32 @@ function showError(msg) {
   const el = document.getElementById('errorBanner');
   el.textContent = msg;
   el.hidden = false;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showConfirmation(winners, confidences, emailed) {
+  const box = document.getElementById('confirmBox');
+  const time = new Date().toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const picks = winners.map(function (w, i) { return { team: w, pts: confidences[i] }; })
+    .sort(function (a, b) { return b.pts - a.pts; });
+  box.innerHTML = '';
+  const h = document.createElement('h2');
+  h.textContent = '✓ Picks saved for ' + entry.replace(/(\D)(\d)/, '$1 $2') + ', Week ' + WEEK;
+  const meta = document.createElement('p');
+  meta.className = 'meta';
+  meta.textContent = 'Saved ' + time + '. ' + (emailed ? 'A receipt is on its way to your email. ' : '') +
+    'You can change them and resubmit until the deadline.';
+  const list = document.createElement('ol');
+  picks.forEach(function (p) {
+    const li = document.createElement('li');
+    const t = document.createElement('span'); t.textContent = p.team;
+    const n = document.createElement('span'); n.className = 'mono'; n.textContent = p.pts;
+    li.append(t, n); list.appendChild(li);
+  });
+  box.append(h, meta, list);
+  box.hidden = false;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  box.focus({ preventScroll: true });
 }
 
 async function load() {
@@ -243,6 +278,7 @@ document.getElementById('pickForm').addEventListener('submit', async function (e
   ev.preventDefault();
   document.getElementById('errorBanner').hidden = true;
   document.getElementById('successBanner').hidden = true;
+  document.getElementById('confirmBox').hidden = true;
 
   const winners = [];
   const confidences = [];
@@ -273,7 +309,7 @@ document.getElementById('pickForm').addEventListener('submit', async function (e
     });
     const data = await res.json();
     if (data.ok) {
-      document.getElementById('successBanner').hidden = false;
+      showConfirmation(winners, confidences, data.emailed);
     } else {
       showError(data.error || 'Could not save your picks.');
     }
