@@ -104,7 +104,7 @@
 
 <div id="lockBanner" class="banner warn" hidden></div>
 <div id="errorBanner" class="banner crit" hidden></div>
-<div id="successBanner" class="banner good" hidden>Saved — you can keep editing and resubmitting until the deadline.</div>
+<div id="successBanner" class="banner good" hidden aria-live="polite" tabindex="-1"></div>
 
 <form id="pickForm" hidden>
   <div id="gamesList"></div>
@@ -155,8 +155,13 @@ function showConfirmation(winners, confidences, emailed) {
   });
   box.append(h, meta, list);
   box.hidden = false;
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  box.focus({ preventScroll: true });
+
+  const top = document.getElementById('successBanner');
+  top.textContent = h.textContent + ' at ' + time + '. ' + (emailed ? 'A receipt is on its way to your email. ' : '') +
+    'Your picks are listed at the bottom of the page.';
+  top.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  top.focus({ preventScroll: true });
 }
 
 async function load() {
