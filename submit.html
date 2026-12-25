@@ -47,12 +47,13 @@
     font-size: 15px; line-height: 1.5;
     padding: clamp(14px, 4vw, 32px); max-width: 640px; margin: 0 auto;
   }
-  h1, .label { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+  .label { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
   .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
-  header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 16px; }
-  h1 { font-size: 22px; margin: 0; }
-  header .sub { color: var(--ink-soft); font-size: 13px; margin-top: 4px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 16px; }
+  .pool-label { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; color: var(--ink-soft); }
+  h1 { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(34px, 11vw, 48px); font-weight: 700; line-height: 1; margin: 4px 0 0; color: var(--accent); }
+  header .sub { color: var(--ink-soft); font-size: 13px; margin-top: 6px; }
 
   .banner { border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px; }
   .banner.info { background: var(--accent-soft); color: var(--accent); }
@@ -92,17 +93,41 @@
   .confirm li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
   .confirm li:last-child { border-bottom: none; }
   .confirm li .mono { font-weight: 700; color: var(--good); }
+
+  .picks-list { margin: 10px 0 0; padding: 0; list-style: none; }
+  .picks-list li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .picks-list li:last-child { border-bottom: none; }
+  .picks-list li .mono { font-weight: 700; color: var(--accent); }
+  .picks-list li .opp { color: var(--ink-soft); }
+
+  .history-box { border-top: 2px solid var(--ink); margin-top: 28px; padding-top: 16px; }
+  .history-box .label { display: block; margin-bottom: 8px; color: var(--ink-soft); font-size: 12px; }
+  .history-row { display: flex; gap: 8px; }
+  .history-row input {
+    font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 9px 10px; border-radius: 7px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 90px;
+  }
+  .history-row button {
+    font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; font-size: 13px;
+    padding: 9px 16px; border-radius: 7px; border: 1px solid var(--accent); background: var(--surface);
+    color: var(--accent); cursor: pointer;
+  }
+  #historyResult { margin-top: 12px; font-size: 13.5px; }
+  #historyResult .sub { color: var(--ink-soft); }
+
   footer { text-align: center; color: var(--ink-muted); font-size: 11px; margin-top: 20px; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Confidence Pool</h1>
+  <div class="pool-label">Confidence Pool</div>
+  <h1 id="weekHeading">Week —</h1>
   <div class="sub" id="subHeader">Loading…</div>
 </header>
 
 <div id="lockBanner" class="banner warn" hidden></div>
+<div id="lockedPicksBox" hidden></div>
 <div id="errorBanner" class="banner crit" hidden></div>
 <div id="successBanner" class="banner good" hidden aria-live="polite" tabindex="-1"></div>
 
@@ -112,6 +137,15 @@
 </form>
 
 <section id="confirmBox" class="confirm" hidden aria-live="polite" tabindex="-1"></section>
+
+<section id="historyBox" class="history-box" hidden>
+  <span class="label">Your picks for another week</span>
+  <div class="history-row">
+    <input type="number" id="historyWeekInput" min="1" inputmode="numeric">
+    <button type="button" id="historyBtn">View</button>
+  </div>
+  <div id="historyResult"></div>
+</section>
 
 <footer id="footerNote"></footer>
 
@@ -133,6 +167,76 @@ function showError(msg) {
   el.hidden = false;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+
+/** Renders a read-only, highest-confidence-first list of picks into
+ * `container`. `picks`/`confidences` are parallel arrays indexed like
+ * `games`; a null/blank pick is just skipped. */
+function renderPicksList(container, games, picks, confidences) {
+  const rows = games.map(function (g, i) {
+    return { pick: picks[i], opp: picks[i] === g.home ? g.away : g.home, pts: confidences[i] };
+  }).filter(function (r) { return r.pick; })
+    .sort(function (a, b) { return b.pts - a.pts; });
+
+  const list = document.createElement('ol');
+  list.className = 'picks-list';
+  rows.forEach(function (r) {
+    const li = document.createElement('li');
+    const left = document.createElement('span');
+    left.innerHTML = '<b>' + r.pick + '</b> <span class="opp">over ' + r.opp + '</span>';
+    const right = document.createElement('span');
+    right.className = 'mono';
+    right.textContent = r.pts;
+    li.append(left, right);
+    list.appendChild(li);
+  });
+  container.appendChild(list);
+}
+
+function renderLockedPicks(existing, week) {
+  const box = document.getElementById('lockedPicksBox');
+  box.innerHTML = '';
+  if (!existing) {
+    box.textContent = 'No picks were ever submitted for Week ' + week + '.';
+  } else {
+    renderPicksList(box, GAMES, existing.picks, existing.confidences);
+  }
+  box.hidden = false;
+}
+
+async function fetchWeekView(week) {
+  const res = await fetch(APPS_SCRIPT_URL + '?entry=' + encodeURIComponent(entry) + '&viewWeek=' + encodeURIComponent(week));
+  return res.json();
+}
+
+async function showHistoryWeek(week) {
+  const result = document.getElementById('historyResult');
+  if (!week || week < 1) {
+    result.innerHTML = '<div class="banner crit">Enter a valid week number.</div>';
+    return;
+  }
+  result.innerHTML = '<div class="sub">Loading…</div>';
+  let data;
+  try {
+    data = await fetchWeekView(week);
+  } catch (e) {
+    result.innerHTML = '<div class="banner crit">Could not reach the pool server.</div>';
+    return;
+  }
+  if (!data.ok) {
+    result.innerHTML = '<div class="banner crit">' + (data.error || 'Could not load that week.') + '</div>';
+    return;
+  }
+  result.innerHTML = '';
+  if (!data.picks) {
+    result.innerHTML = '<div class="sub">No picks on file for Week ' + data.week + '.</div>';
+    return;
+  }
+  renderPicksList(result, data.games, data.picks, data.confidences);
+}
+
+document.getElementById('historyBtn').addEventListener('click', function () {
+  showHistoryWeek(Number(document.getElementById('historyWeekInput').value));
+});
 
 function showConfirmation(winners, confidences, emailed) {
   const box = document.getElementById('confirmBox');
@@ -191,18 +295,34 @@ async function load() {
   WEEK = data.week;
   LOCK_DEADLINE = new Date(data.lockDeadline);
 
+  document.getElementById('weekHeading').textContent = 'Week ' + WEEK;
   document.getElementById('subHeader').textContent =
     (data.entryName || entry) + ' · Week ' + WEEK + ' · locks ' +
     LOCK_DEADLINE.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
+  setUpHistoryBox();
+
   if (new Date() > LOCK_DEADLINE) {
-    document.getElementById('lockBanner').textContent = 'Picks for this week are locked — the first game has already kicked off.';
+    document.getElementById('lockBanner').textContent = 'Picks for Week ' + WEEK + ' are locked — the first game has already kicked off. Here is what you had on file:';
     document.getElementById('lockBanner').hidden = false;
+    renderLockedPicks(data.existing, WEEK);
     return;
   }
 
   renderForm(data.existing);
   document.getElementById('pickForm').hidden = false;
+}
+
+/** Shows the "check another week" box and, if there is a previous week,
+ * auto-loads it -- the whole point being that once a week locks, the main
+ * link above has already rolled over to the NEXT open week, so this is the
+ * only way left to see what you picked for the week that just locked. */
+function setUpHistoryBox() {
+  document.getElementById('historyBox').hidden = false;
+  if (WEEK > 1) {
+    document.getElementById('historyWeekInput').value = WEEK - 1;
+    showHistoryWeek(WEEK - 1);
+  }
 }
 
 function renderForm(existing) {
